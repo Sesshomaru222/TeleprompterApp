@@ -1,0 +1,53 @@
+﻿<Window x:Class="TeleprompterApp.Dialogues.PromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TeleprompterApp.Dialogues"
+        mc:Ignorable="d"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="{Binding BackgroundColor}"
+        Title="PromptWindow" Height="650" Width="1000">
+    <Grid Margin="10" x:Name="promptGrid" Background="{Binding BackgroundColor}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="1.1*"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer x:Name="PrompterScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="30,0">
+            <TextBlock x:Name="PrompterText" TextWrapping="Wrap" FontSize="40" FontFamily="Arial" Foreground="{Binding TextColor}" Background="{Binding BackgroundColor}" LineStackingStrategy="BlockLineHeight" LineHeight="60"/>
+        </ScrollViewer>
+
+
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            <Button x:Name="btnPlayPause" Style="{StaticResource ButtonStyle1}" Content="Pause" HorizontalAlignment="Center" Click="Play_OnClick"/>
+            <Button Style="{StaticResource ButtonStyle1}" Content="Restart" HorizontalAlignment="Center" Click="Restart_OnClick"/>
+            <Button Style="{StaticResource ButtonStyle1}" Content="Close" HorizontalAlignment="Center" IsCancel="True"/>
+            <CheckBox IsChecked="{Binding IsDarkMode, Mode=TwoWay}" Content="Dark Mode" VerticalAlignment="Center" Foreground="{Binding TextColor}"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="2" Margin="50,0">
+            <TextBlock Text="{Binding SpeedView}" HorizontalAlignment="Center" FontSize="15" FontWeight="DemiBold" Foreground="{Binding TextColor}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="6*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="0" Grid.Column="0" TextAlignment="Center" Foreground="{Binding TextColor}"/>
+                <Slider Orientation="Horizontal" Minimum="0" Maximum="200" Value="{Binding Speed, Mode=TwoWay}" Grid.Column="1"/>
+                <TextBlock Text="200" Grid.Column="2" TextAlignment="Center" Foreground="{Binding TextColor}"/>
+            </Grid>
+        </StackPanel>
+
+    </Grid>
+</Window>
